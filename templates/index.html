@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-code"></i> AI Code Analyzer</h1>
+                <p>Upload your code files and get intelligent analysis with best practice suggestions</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h3>Drop your code file here</h3>
+                            <p>or <span class="upload-link">browse files</span></p>
+                            <div class="supported-formats">
+                                <small>Supported: Python, JavaScript, Java, C++, C#, Go, Rust, PL/SQL and more</small>
+                            </div>
+                        </div>
+                        <input type="file" id="fileInput" accept=".py,.js,.ts,.java,.cpp,.c,.cs,.php,.rb,.go,.rs,.swift,.kt,.scala,.r,.m,.sql,.plsql,.html,.css,.xml,.json,.yaml,.yml,.sh,.bash,.ps1,.bat,.md,.txt" hidden>
+                    </div>
+                    
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <div class="file-details">
+                            <i class="fas fa-file-code file-icon"></i>
+                            <div class="file-text">
+                                <div class="file-name" id="fileName"></div>
+                                <div class="file-size" id="fileSize"></div>
+                            </div>
+                            <button class="remove-file" id="removeFile">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="analysis-controls">
+                        <button class="analyze-btn" id="analyzeBtn" disabled>
+                            <i class="fas fa-search"></i>
+                            <span>Analyze Code</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="features-section">
+                    <h3>What we analyze:</h3>
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fas fa-comment-dots"></i>
+                            <span>Code Comments & Documentation</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-align-left"></i>
+                            <span>Indentation & Formatting</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-tag"></i>
+                            <span>Naming Conventions</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-sitemap"></i>
+                            <span>Code Structure & Best Practices</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Security & Vulnerabilities</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="loading-section" id="loadingSection" style="display: none;">
+                <div class="loading-card">
+                    <div class="loading-spinner">
+                        <i class="fas fa-cog fa-spin"></i>
+                    </div>
+                    <h3>Analyzing your code...</h3>
+                    <p>Our AI is reviewing your code for best practices and potential improvements</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-card">
+                    <div class="results-header">
+                        <h3><i class="fas fa-chart-line"></i> Analysis Complete</h3>
+                        <button class="view-report-btn" id="viewReportBtn">
+                            <i class="fas fa-eye"></i>
+                            View Detailed Report
+                        </button>
+                    </div>
+                    <div class="results-summary" id="resultsSummary">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Powered by Azure OpenAI • Built with Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
