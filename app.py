@@ -202,4 +202,4 @@ if __name__ == '__main__':
         print(f"Warning: Missing environment variables: {', '.join(missing_vars)}")
         print("Please set these variables in your .env file or environment")
     
-    app.run(debug=True, host='0.0.0.0', port=5004)
+    app.run(debug=True, host='0.0.0.0', port=5005)
