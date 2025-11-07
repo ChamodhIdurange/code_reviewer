@@ -47,49 +47,60 @@ class ReportGenerator:
         {css}
         
         body {{
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
             margin: 0;
-            padding: 20px;
-            background-color: #f8f9fa;
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #1a202c 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: #e2e8f0;
         }}
         
         .container {{
             max-width: 1200px;
             margin: 0 auto;
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: rgba(26, 32, 44, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(102, 126, 234, 0.2);
             overflow: hidden;
+            border: 1px solid rgba(102, 126, 234, 0.3);
         }}
         
         .header {{
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 30px;
+            padding: 30px 25px;
             text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }}
         
         .header h1 {{
             margin: 0;
-            font-size: 2.5em;
-            font-weight: 300;
+            font-size: 2.2em;
+            font-weight: 700;
+            text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            letter-spacing: -0.5px;
         }}
         
         .header .subtitle {{
             margin: 10px 0 0 0;
-            opacity: 0.9;
-            font-size: 1.1em;
+            opacity: 0.95;
+            font-size: 1em;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }}
         
         .summary {{
-            padding: 30px;
-            border-bottom: 1px solid #e9ecef;
+            padding: 30px 25px;
+            border-bottom: 2px solid #4a5568;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
         }}
         
         .score-display {{
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+            width: 100%;
         }}
         
         .score-circle {{
@@ -99,131 +110,194 @@ class ReportGenerator:
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 2em;
-            font-weight: bold;
+            font-size: 2.5em;
+            font-weight: 700;
             color: white;
             margin-bottom: 15px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
         }}
         
-        .score-excellent {{ background: #28a745; }}
-        .score-good {{ background: #17a2b8; }}
-        .score-fair {{ background: #ffc107; color: #212529; }}
-        .score-poor {{ background: #dc3545; }}
+        .score-circle:hover {{
+            transform: scale(1.05);
+        }}
+        
+        .score-excellent {{ background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); }}
+        .score-good {{ background: linear-gradient(135deg, #38b2ac 0%, #319795 100%); }}
+        .score-fair {{ background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); }}
+        .score-poor {{ background: linear-gradient(135deg, #fc466b 0%, #e53e3e 100%); }}
         
         .stats-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
             margin-top: 20px;
         }}
         
         .stat-card {{
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            padding: 20px 18px;
+            border-radius: 12px;
             text-align: center;
             border-left: 4px solid;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
         }}
         
-        .stat-card.total {{ border-left-color: #6c757d; }}
-        .stat-card.high {{ border-left-color: #dc3545; }}
-        .stat-card.medium {{ border-left-color: #ffc107; }}
-        .stat-card.low {{ border-left-color: #28a745; }}
+        .stat-card:hover {{
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+        }}
+        
+        .stat-card.total {{ border-left-color: #718096; }}
+        .stat-card.high {{ border-left-color: #fc466b; background: linear-gradient(135deg, #2d1a1a 0%, #1a0f0f 100%); }}
+        .stat-card.medium {{ border-left-color: #f6ad55; background: linear-gradient(135deg, #2d241a 0%, #1a150f 100%); }}
+        .stat-card.low {{ border-left-color: #48bb78; background: linear-gradient(135deg, #1a2d1a 0%, #0f1a0f 100%); }}
         
         .stat-number {{
-            font-size: 2em;
-            font-weight: bold;
-            margin-bottom: 5px;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1;
+        }}
+        
+        .stat-card.total .stat-number {{
+            background: linear-gradient(135deg, #718096 0%, #4a5568 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }}
+        .stat-card.high .stat-number {{
+            background: linear-gradient(135deg, #fc466b 0%, #e53e3e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }}
+        .stat-card.medium .stat-number {{
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }}
+        .stat-card.low .stat-number {{
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }}
         
         .stat-label {{
-            color: #6c757d;
-            font-size: 0.9em;
+            color: #a0aec0;
+            font-size: 0.85em;
             text-transform: uppercase;
             letter-spacing: 0.5px;
+            font-weight: 600;
         }}
         
         .issues-section {{
-            padding: 30px;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            width: 100%;
+            max-width: 1100px;
+            margin: 25px auto;
+            box-sizing: border-box;
         }}
         
         .section-title {{
-            font-size: 1.5em;
+            font-size: 1.4em;
             margin-bottom: 20px;
-            color: #495057;
-            border-bottom: 2px solid #e9ecef;
-            padding-bottom: 10px;
+            color: #e2e8f0;
+            border-bottom: 2px solid #4a5568;
+            padding-bottom: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-align: center;
+        }}
+        
+        .section-title::before {{
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
         }}
         
         .issue-item {{
-            background: white;
-            border: 1px solid #e9ecef;
-            border-radius: 8px;
-            margin-bottom: 15px;
+            background: #1a202c;
+            border: 1px solid #4a5568;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            width: 100%;
             overflow: hidden;
-            transition: box-shadow 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }}
         
         .issue-item:hover {{
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            transform: translateY(-2px);
         }}
         
         .issue-header {{
-            padding: 15px 20px;
+            padding: 14px 18px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            transition: all 0.3s ease;
         }}
         
         .issue-header:hover {{
-            background: #e9ecef;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
         }}
         
         .issue-type {{
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }}
         
         .issue-badge {{
-            padding: 4px 12px;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.8em;
-            font-weight: bold;
+            font-size: 0.85em;
+            font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }}
         
-        .badge-comment {{ background: #e3f2fd; color: #1976d2; }}
-        .badge-indentation {{ background: #f3e5f5; color: #7b1fa2; }}
-        .badge-naming {{ background: #e8f5e8; color: #388e3c; }}
-        .badge-structure {{ background: #fff3e0; color: #f57c00; }}
-        .badge-security {{ background: #ffebee; color: #d32f2f; }}
-        .badge-exception {{ background: #fce4ec; color: #c2185b; }}
-        .badge-transaction {{ background: #e0f2f1; color: #00796b; }}
-        .badge-performance {{ background: #fff8e1; color: #f57f17; }}
-        .badge-database {{ background: #e1f5fe; color: #0277bd; }}
-        .badge-ifs-comment {{ background: #ff5722; color: white; }}
-        .badge-ifs-naming {{ background: #ff9800; color: white; }}
-        .badge-ifs-structure {{ background: #f44336; color: white; }}
-        .badge-unknown {{ background: #9e9e9e; color: white; }}
+        .badge-comment {{ background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #1565c0; }}
+        .badge-indentation {{ background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); color: #6a1b9a; }}
+        .badge-naming {{ background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%); color: #2e7d32; }}
+        .badge-structure {{ background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); color: #e65100; }}
+        .badge-security {{ background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); color: #c62828; }}
+        .badge-exception {{ background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); color: #ad1457; }}
+        .badge-transaction {{ background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); color: #00695c; }}
+        .badge-performance {{ background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); color: #f57c00; }}
+        .badge-database {{ background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%); color: #01579b; }}
+        .badge-ifs-comment {{ background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%); color: white; }}
+        .badge-ifs-naming {{ background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%); color: white; }}
+        .badge-ifs-structure {{ background: linear-gradient(135deg, #f44336 0%, #ef5350 100%); color: white; }}
+        .badge-unknown {{ background: linear-gradient(135deg, #9e9e9e 0%, #bdbdbd 100%); color: white; }}
         
         .severity-badge {{
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.8em;
-            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
         }}
         
-        .severity-high {{ background: #dc3545; color: white; }}
-        .severity-medium {{ background: #ffc107; color: #212529; }}
-        .severity-low {{ background: #28a745; color: white; }}
+        .severity-high {{ background: linear-gradient(135deg, #fc466b 0%, #e53e3e 100%); color: white; }}
+        .severity-medium {{ background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); color: white; }}
+        .severity-low {{ background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); color: white; }}
         
         .issue-content {{
-            padding: 20px;
+            padding: 18px;
             display: none;
-            border-top: 1px solid #e9ecef;
+            border-top: 2px solid #4a5568;
+            background: #1a202c;
         }}
         
         .issue-content.active {{
@@ -232,103 +306,229 @@ class ReportGenerator:
         
         .issue-description {{
             margin-bottom: 15px;
-            color: #495057;
+            color: #cbd5e0;
+            font-size: 0.95em;
+            line-height: 1.6;
         }}
         
         .issue-suggestion {{
-            background: #e8f5e8;
+            background: linear-gradient(135deg, #1a2d1a 0%, #0f1a0f 100%);
             padding: 15px;
-            border-radius: 6px;
-            border-left: 4px solid #28a745;
+            border-radius: 10px;
+            border-left: 4px solid #48bb78;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.15);
         }}
         
         .suggestion-label {{
-            font-weight: bold;
-            color: #28a745;
-            margin-bottom: 8px;
+            font-weight: 600;
+            color: #48bb78;
+            margin-bottom: 10px;
+            font-size: 1em;
         }}
         
         .code-section {{
-            padding: 30px;
-            background: #f8f9fa;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            width: 100%;
         }}
         
         .code-container {{
-            background: white;
-            border-radius: 8px;
+            background: #1a202c;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border: 1px solid #4a5568;
+            width: 100%;
         }}
         
         .code-header {{
-            background: #495057;
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
             color: white;
-            padding: 15px 20px;
-            font-weight: bold;
+            padding: 14px 20px;
+            font-weight: 600;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 0.95em;
         }}
         
         .code-content {{
             overflow-x: auto;
+            background: #1a202c;
+            padding: 20px;
+        }}
+        
+        .code-highlight {{
+            background: #1a202c !important;
+        }}
+        
+        .code-highlight pre {{
+            background: #1a202c !important;
+            color: #e2e8f0 !important;
+            padding: 20px !important;
+            margin: 0 !important;
+            font-size: 0.9em !important;
+            line-height: 1.6 !important;
+        }}
+        
+        .code-highlight .hll {{
+            background: #2d3748 !important;
+        }}
+        
+        .code-highlight .c, .code-highlight .cm, .code-highlight .c1, .code-highlight .cs {{
+            color: #a0aec0 !important;
+        }}
+        
+        .code-highlight .k, .code-highlight .kd, .code-highlight .kn, .code-highlight .kp, .code-highlight .kr, .code-highlight .kt {{
+            color: #f6ad55 !important;
+        }}
+        
+        .code-highlight .s, .code-highlight .sb, .code-highlight .sc, .code-highlight .sd, .code-highlight .s2, .code-highlight .se, .code-highlight .sh, .code-highlight .si, .code-highlight .sx {{
+            color: #48bb78 !important;
+        }}
+        
+        .code-highlight .n, .code-highlight .na, .code-highlight .nb, .code-highlight .nc, .code-highlight .no, .code-highlight .nd, .code-highlight .ni, .code-highlight .nl, .code-highlight .nn, .code-highlight .nx {{
+            color: #667eea !important;
+        }}
+        
+        .code-highlight .o, .code-highlight .ow {{
+            color: #fc466b !important;
+        }}
+        
+        .code-highlight .p {{
+            color: #cbd5e0 !important;
+        }}
+        
+        .code-highlight .l, .code-highlight .m, .code-highlight .mf, .code-highlight .mh, .code-highlight .mi, .code-highlight .mo {{
+            color: #38b2ac !important;
+        }}
+        
+        .code-highlight .linenos {{
+            background: #2d3748 !important;
+            color: #718096 !important;
+            border-right: 2px solid #4a5568 !important;
+            padding: 20px 15px !important;
+        }}
+        
+        .code-highlight .lineno {{
+            color: #718096 !important;
+        }}
+        
+        /* Ensure all code elements are visible */
+        .code-highlight table, .code-highlight table td, .code-highlight table tr {{
+            background: transparent !important;
+            border: none !important;
+        }}
+        
+        .code-highlight table td.linenos {{
+            background: #2d3748 !important;
+            color: #718096 !important;
+            border-right: 2px solid #4a5568 !important;
+            padding: 20px 15px !important;
+            text-align: right !important;
+            vertical-align: top !important;
+        }}
+        
+        .code-highlight table td.code {{
+            padding: 20px !important;
+            vertical-align: top !important;
+        }}
+        
+        .code-highlight table pre, .code-highlight pre {{
+            background: transparent !important;
+            color: #e2e8f0 !important;
+            margin: 0 !important;
+        }}
+        
+        .code-highlight .highlight {{
+            background: transparent !important;
+        }}
+        
+        .code-highlight .highlight pre {{
+            background: transparent !important;
+            color: #e2e8f0 !important;
+        }}
+        
+        .code-highlight span {{
+            color: inherit !important;
         }}
         
         .recommendations {{
-            padding: 30px;
-            background: #f8f9fa;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            width: 100%;
         }}
         
         .recommendation-item {{
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #17a2b8;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: #1a202c;
+            padding: 18px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border-left: 4px solid #38b2ac;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            color: #cbd5e0;
+            font-size: 0.95em;
+            width: 100%;
+        }}
+        
+        .recommendation-item:hover {{
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(56, 178, 172, 0.3);
         }}
         
         .download-btn {{
-            background: #007bff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 12px 24px;
+            padding: 10px 22px;
             border: none;
-            border-radius: 6px;
+            border-radius: 25px;
             cursor: pointer;
-            font-size: 1em;
-            margin-top: 20px;
-            transition: background 0.2s;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            letter-spacing: 0.2px;
         }}
         
         .download-btn:hover {{
-            background: #0056b3;
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a3f8f 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
         }}
         
         .improved-btn {{
-            background: #28a745;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
         }}
         
         .improved-btn:hover {{
-            background: #218838;
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
         }}
         
         .improved-code-section {{
-            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
-            border: 2px solid #28a745;
+            background: linear-gradient(135deg, #1a2d1a 0%, #0f1a0f 100%);
+            border: 2px solid #48bb78;
+            border-radius: 12px;
+            margin: 25px;
+            padding: 25px;
         }}
         
         .improved-badge {{
-            background: #28a745;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
             color: white;
             padding: 4px 12px;
-            border-radius: 20px;
+            border-radius: 16px;
             font-size: 0.8em;
-            font-weight: bold;
-            margin-left: 15px;
+            font-weight: 600;
+            margin-left: 12px;
+            box-shadow: 0 2px 8px rgba(72, 187, 120, 0.3);
         }}
         
         .toggle-icon {{
-            transition: transform 0.2s;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.2em;
+            color: #667eea;
         }}
         
         .toggle-icon.rotated {{
@@ -337,52 +537,100 @@ class ReportGenerator:
         
         .issue-code-snippet {{
             margin: 15px 0;
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            border-radius: 6px;
+            background: linear-gradient(135deg, #2d241a 0%, #1a150f 100%);
+            border: 2px solid #f6ad55;
+            border-radius: 10px;
             overflow: hidden;
+            box-shadow: 0 4px 12px rgba(246, 173, 85, 0.3);
         }}
         
         .code-snippet-label {{
-            background: #ffc107;
-            color: #212529;
-            padding: 8px 15px;
-            font-weight: bold;
-            font-size: 0.9em;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.85em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }}
         
         .code-snippet-content {{
             padding: 15px;
             overflow-x: auto;
-            background: #fffbf0;
+            background: #1a150f;
         }}
         
         .code-snippet-content pre {{
             margin: 0;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
+            font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+            font-size: 0.85em;
             line-height: 1.5;
-            color: #212529;
+            color: #e2e8f0;
         }}
         
         .code-snippet-content .highlight-line {{
-            background-color: #ffe69c;
-            padding: 2px 4px;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            padding: 3px 6px;
             border-radius: 3px;
-            font-weight: bold;
+            font-weight: 600;
+            color: #1a202c;
+            box-shadow: 0 2px 4px rgba(246, 173, 85, 0.5);
         }}
         
         @media (max-width: 768px) {{
-            .stats-grid {{
-                grid-template-columns: repeat(2, 1fr);
-            }}
-            
-            .header h1 {{
-                font-size: 2em;
+            body {{
+                padding: 15px 10px;
             }}
             
             .container {{
-                margin: 10px;
+                border-radius: 12px;
+            }}
+            
+            .header {{
+                padding: 25px 20px;
+            }}
+            
+            .header h1 {{
+                font-size: 1.8em;
+            }}
+            
+            .header .subtitle {{
+                font-size: 0.9em;
+            }}
+            
+            .summary, .issues-section, .code-section, .recommendations {{
+                padding: 20px 15px;
+            }}
+            
+            .stats-grid {{
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }}
+            
+            .stat-card {{
+                padding: 16px 12px;
+            }}
+            
+            .stat-number {{
+                font-size: 1.8em;
+            }}
+            
+            .score-circle {{
+                width: 100px;
+                height: 100px;
+                font-size: 2em;
+            }}
+            
+            .section-title {{
+                font-size: 1.2em;
+                margin-bottom: 15px;
+            }}
+            
+            .issue-header {{
+                padding: 12px 15px;
+            }}
+            
+            .issue-content {{
+                padding: 15px;
             }}
         }}
     </style>
@@ -836,10 +1084,12 @@ class ReportGenerator:
         }}
         
         body {{
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.6;
-            background-color: #f8f9fa;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 50%, #1a202c 100%);
+            background-attachment: fixed;
             overflow-x: hidden;
+            color: #e2e8f0;
         }}
         
         .report-container {{
@@ -848,20 +1098,22 @@ class ReportGenerator:
         }}
         
         .sidebar {{
-            width: 300px;
-            background: #2c3e50;
+            width: 250px;
+            background: #1a202c;
             color: white;
-            padding: 20px;
+            padding: 15px;
             overflow-y: auto;
             position: fixed;
             height: 100vh;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+            border-right: 1px solid #4a5568;
         }}
         
         .sidebar h3 {{
-            margin-bottom: 20px;
-            font-size: 1.3em;
-            border-bottom: 2px solid #34495e;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border-bottom: 2px solid #4a5568;
             padding-bottom: 10px;
         }}
         
@@ -870,13 +1122,13 @@ class ReportGenerator:
         }}
         
         .file-item {{
-            background: #34495e;
-            padding: 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
+            background: #2d3748;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 10px;
             cursor: pointer;
             transition: all 0.3s ease;
-            border-left: 4px solid transparent;
+            border-left: 3px solid transparent;
         }}
         
         .file-item:hover {{
@@ -885,20 +1137,20 @@ class ReportGenerator:
         }}
         
         .file-item.active {{
-            background: #667eea;
-            border-left-color: #764ba2;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-left-color: #ffd700;
         }}
         
         .file-item-header {{
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }}
         
         .file-item-name {{
-            font-weight: bold;
-            font-size: 0.95em;
+            font-weight: 600;
+            font-size: 0.9em;
             flex: 1;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -907,43 +1159,51 @@ class ReportGenerator:
         
         .file-item-score {{
             padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: bold;
-            margin-left: 10px;
+            border-radius: 18px;
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-left: 8px;
         }}
         
-        .file-item-score.score-excellent {{ background: #28a745; }}
-        .file-item-score.score-good {{ background: #17a2b8; }}
-        .file-item-score.score-fair {{ background: #ffc107; color: #212529; }}
-        .file-item-score.score-poor {{ background: #dc3545; }}
+        .file-item-score.score-excellent {{ background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); }}
+        .file-item-score.score-good {{ background: linear-gradient(135deg, #38b2ac 0%, #319795 100%); }}
+        .file-item-score.score-fair {{ background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); }}
+        .file-item-score.score-poor {{ background: linear-gradient(135deg, #fc466b 0%, #e53e3e 100%); }}
         
         .file-item-meta {{
             display: flex;
             justify-content: space-between;
-            font-size: 0.8em;
-            color: #bdc3c7;
-            margin-top: 5px;
+            font-size: 0.75em;
+            color: #cbd5e0;
+            margin-top: 4px;
         }}
         
         .content-area {{
-            margin-left: 300px;
-            flex: 1;
-            padding: 20px;
-            max-width: calc(100vw - 300px);
+            margin-left: 250px;
+            padding: 20px 24px;
+            width: calc(100% - 250px);
+            max-width: calc(100% - 250px);
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }}
         
         .file-content {{
-            background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: rgba(26, 32, 44, 0.95);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
             overflow: hidden;
+            border: 1px solid #4a5568;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
         }}
         
         .file-header {{
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 30px;
+            padding: 20px 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -951,147 +1211,181 @@ class ReportGenerator:
         
         .file-header h2 {{
             margin: 0;
-            font-size: 1.8em;
+            font-size: 1.5em;
+            font-weight: 600;
         }}
         
         .file-stats {{
             display: flex;
-            gap: 10px;
+            gap: 8px;
         }}
         
         .stat-badge {{
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.9em;
+            padding: 6px 14px;
+            border-radius: 18px;
+            font-weight: 600;
+            font-size: 0.85em;
         }}
         
-        .stat-badge.score.score-excellent {{ background: #28a745; }}
-        .stat-badge.score.score-good {{ background: #17a2b8; }}
-        .stat-badge.score.score-fair {{ background: #ffc107; color: #212529; }}
-        .stat-badge.score.score-poor {{ background: #dc3545; }}
+        .stat-badge.score.score-excellent {{ background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); }}
+        .stat-badge.score.score-good {{ background: linear-gradient(135deg, #38b2ac 0%, #319795 100%); }}
+        .stat-badge.score.score-fair {{ background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); }}
+        .stat-badge.score.score-poor {{ background: linear-gradient(135deg, #fc466b 0%, #e53e3e 100%); }}
         .stat-badge.issues {{ background: rgba(255,255,255,0.2); }}
         
         .summary-header {{
-            background: white;
-            padding: 30px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background: rgba(26, 32, 44, 0.95);
+            padding: 25px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            border: 1px solid #4a5568;
         }}
         
         .summary-header h1 {{
-            color: #2c3e50;
-            margin-bottom: 20px;
+            color: #e2e8f0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.8em;
         }}
         
         .summary-stats {{
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            max-width: 1000px;
+            margin: 0 auto;
         }}
         
         .summary-stat {{
             text-align: center;
-            padding: 15px;
-            background: #f8f9fa;
-            border-radius: 8px;
+            padding: 12px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            border-radius: 10px;
+            border: 1px solid #4a5568;
         }}
         
         .summary-stat-value {{
-            font-size: 2em;
+            font-size: 1.8em;
             font-weight: bold;
-            color: #667eea;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }}
         
         .summary-stat-label {{
-            color: #6c757d;
-            font-size: 0.9em;
-            margin-top: 5px;
+            color: #a0aec0;
+            font-size: 0.85em;
+            margin-top: 4px;
         }}
         
         /* Reuse existing styles for issues, code sections, etc. */
         .issues-section {{
-            padding: 30px;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            width: 100%;
+            max-width: 1100px;
+            margin: 25px auto;
+            box-sizing: border-box;
         }}
         
         .section-title {{
-            font-size: 1.5em;
+            font-size: 1.4em;
             margin-bottom: 20px;
-            color: #495057;
-            border-bottom: 2px solid #e9ecef;
-            padding-bottom: 10px;
+            color: #e2e8f0;
+            border-bottom: 2px solid #4a5568;
+            padding-bottom: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }}
+        
+        .section-title::before {{
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
         }}
         
         .issue-item {{
-            background: white;
-            border: 1px solid #e9ecef;
-            border-radius: 8px;
-            margin-bottom: 15px;
+            background: #1a202c;
+            border: 1px solid #4a5568;
+            border-radius: 10px;
+            margin: 0 0 12px 0;
+            width: 100%;
             overflow: hidden;
-            transition: box-shadow 0.2s;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }}
         
         .issue-item:hover {{
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            transform: translateY(-2px);
         }}
         
         .issue-header {{
-            padding: 15px 20px;
+            padding: 14px 18px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            background: #f8f9fa;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            transition: all 0.3s ease;
         }}
         
         .issue-header:hover {{
-            background: #e9ecef;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
         }}
         
         .issue-type {{
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }}
         
         .issue-badge {{
-            padding: 4px 12px;
+            padding: 6px 14px;
             border-radius: 20px;
-            font-size: 0.8em;
-            font-weight: bold;
+            font-size: 0.85em;
+            font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }}
         
-        .badge-comment {{ background: #e3f2fd; color: #1976d2; }}
-        .badge-indentation {{ background: #f3e5f5; color: #7b1fa2; }}
-        .badge-naming {{ background: #e8f5e8; color: #388e3c; }}
-        .badge-structure {{ background: #fff3e0; color: #f57c00; }}
-        .badge-security {{ background: #ffebee; color: #d32f2f; }}
-        .badge-exception {{ background: #fce4ec; color: #c2185b; }}
-        .badge-transaction {{ background: #e0f2f1; color: #00796b; }}
-        .badge-performance {{ background: #fff8e1; color: #f57f17; }}
-        .badge-database {{ background: #e1f5fe; color: #0277bd; }}
-        .badge-ifs-comment {{ background: #ff5722; color: white; }}
-        .badge-ifs-naming {{ background: #ff9800; color: white; }}
-        .badge-ifs-structure {{ background: #f44336; color: white; }}
-        .badge-unknown {{ background: #9e9e9e; color: white; }}
+        .badge-comment {{ background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); color: #1565c0; }}
+        .badge-indentation {{ background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); color: #6a1b9a; }}
+        .badge-naming {{ background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%); color: #2e7d32; }}
+        .badge-structure {{ background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); color: #e65100; }}
+        .badge-security {{ background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%); color: #c62828; }}
+        .badge-exception {{ background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%); color: #ad1457; }}
+        .badge-transaction {{ background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%); color: #00695c; }}
+        .badge-performance {{ background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%); color: #f57c00; }}
+        .badge-database {{ background: linear-gradient(135deg, #e1f5fe 0%, #b3e5fc 100%); color: #01579b; }}
+        .badge-ifs-comment {{ background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%); color: white; }}
+        .badge-ifs-naming {{ background: linear-gradient(135deg, #ff9800 0%, #ffb74d 100%); color: white; }}
+        .badge-ifs-structure {{ background: linear-gradient(135deg, #f44336 0%, #ef5350 100%); color: white; }}
+        .badge-unknown {{ background: linear-gradient(135deg, #9e9e9e 0%, #bdbdbd 100%); color: white; }}
         
         .severity-badge {{
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-size: 0.8em;
-            font-weight: bold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15);
         }}
         
-        .severity-high {{ background: #dc3545; color: white; }}
-        .severity-medium {{ background: #ffc107; color: #212529; }}
-        .severity-low {{ background: #28a745; color: white; }}
+        .severity-high {{ background: linear-gradient(135deg, #fc466b 0%, #e53e3e 100%); color: white; }}
+        .severity-medium {{ background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%); color: white; }}
+        .severity-low {{ background: linear-gradient(135deg, #48bb78 0%, #38a169 100%); color: white; }}
         
         .issue-content {{
-            padding: 20px;
+            padding: 18px;
             display: none;
-            border-top: 1px solid #e9ecef;
+            border-top: 2px solid #4a5568;
+            background: #1a202c;
         }}
         
         .issue-content.active {{
@@ -1100,90 +1394,168 @@ class ReportGenerator:
         
         .issue-description {{
             margin-bottom: 15px;
-            color: #495057;
+            color: #cbd5e0;
+            font-size: 0.95em;
+            line-height: 1.6;
         }}
         
         .issue-suggestion {{
-            background: #e8f5e8;
+            background: linear-gradient(135deg, #1a2d1a 0%, #0f1a0f 100%);
             padding: 15px;
-            border-radius: 6px;
-            border-left: 4px solid #28a745;
+            border-radius: 10px;
+            border-left: 4px solid #48bb78;
+            box-shadow: 0 4px 12px rgba(72, 187, 120, 0.15);
         }}
         
         .suggestion-label {{
-            font-weight: bold;
-            color: #28a745;
-            margin-bottom: 8px;
+            font-weight: 600;
+            color: #48bb78;
+            margin-bottom: 10px;
+            font-size: 1em;
         }}
         
         .code-section {{
-            padding: 30px;
-            background: #f8f9fa;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            width: 100%;
+            margin: 25px 0;
         }}
         
         .code-container {{
-            background: white;
-            border-radius: 8px;
+            background: #1a202c;
+            border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            border: 1px solid #4a5568;
+            width: 100%;
         }}
         
         .code-header {{
-            background: #495057;
+            background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
             color: white;
-            padding: 15px 20px;
-            font-weight: bold;
+            padding: 14px 20px;
+            font-weight: 600;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-size: 0.95em;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }}
         
         .code-content {{
             overflow-x: auto;
+            background: #1a202c;
+            padding: 20px;
+        }}
+        
+        .code-highlight {{
+            background: #1a202c !important;
+        }}
+        
+        .code-highlight pre {{
+            background: #1a202c !important;
+            color: #e2e8f0 !important;
+            padding: 20px !important;
+            margin: 0 !important;
+            font-size: 0.9em !important;
+            line-height: 1.6 !important;
+        }}
+        
+        .code-highlight .hll {{
+            background: #2d3748 !important;
+        }}
+        
+        .code-highlight .c, .code-highlight .cm, .code-highlight .c1, .code-highlight .cs {{
+            color: #a0aec0 !important;
+        }}
+        
+        .code-highlight .k, .code-highlight .kd, .code-highlight .kn, .code-highlight .kp, .code-highlight .kr, .code-highlight .kt {{
+            color: #f6ad55 !important;
+        }}
+        
+        .code-highlight .s, .code-highlight .sb, .code-highlight .sc, .code-highlight .sd, .code-highlight .s2, .code-highlight .se, .code-highlight .sh, .code-highlight .si, .code-highlight .sx {{
+            color: #48bb78 !important;
+        }}
+        
+        .code-highlight .n, .code-highlight .na, .code-highlight .nb, .code-highlight .nc, .code-highlight .no, .code-highlight .nd, .code-highlight .ni, .code-highlight .nl, .code-highlight .nn, .code-highlight .nx {{
+            color: #667eea !important;
+        }}
+        
+        .code-highlight .o, .code-highlight .ow {{
+            color: #fc466b !important;
+        }}
+        
+        .code-highlight .p {{
+            color: #cbd5e0 !important;
+        }}
+        
+        .code-highlight .l, .code-highlight .m, .code-highlight .mf, .code-highlight .mh, .code-highlight .mi, .code-highlight .mo {{
+            color: #38b2ac !important;
+        }}
+        
+        .code-highlight .linenos {{
+            background: #2d3748 !important;
+            color: #718096 !important;
+            border-right: 2px solid #4a5568 !important;
+            padding: 20px 15px !important;
+        }}
+        
+        .code-highlight .lineno {{
+            color: #718096 !important;
         }}
         
         .download-btn {{
-            background: #007bff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 10px 20px;
+            padding: 10px 22px;
             border: none;
-            border-radius: 6px;
+            border-radius: 25px;
             cursor: pointer;
             font-size: 0.9em;
-            transition: background 0.2s;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            letter-spacing: 0.2px;
         }}
         
         .download-btn:hover {{
-            background: #0056b3;
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a3f8f 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
         }}
         
         .improved-btn {{
-            background: #28a745;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
         }}
         
         .improved-btn:hover {{
-            background: #218838;
+            background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
         }}
         
         .improved-code-section {{
-            background: linear-gradient(135deg, #e8f5e8 0%, #f0f8f0 100%);
-            border: 2px solid #28a745;
-            margin: 20px 30px;
-            border-radius: 8px;
+            background: linear-gradient(135deg, #1a2d1a 0%, #0f1a0f 100%);
+            border: 2px solid #48bb78;
+            margin: 25px 0;
+            border-radius: 12px;
+            padding: 25px;
+            width: 100%;
         }}
         
         .improved-badge {{
-            background: #28a745;
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
             color: white;
             padding: 4px 12px;
-            border-radius: 20px;
+            border-radius: 16px;
             font-size: 0.8em;
-            font-weight: bold;
-            margin-left: 15px;
+            font-weight: 600;
+            margin-left: 12px;
+            box-shadow: 0 2px 8px rgba(72, 187, 120, 0.3);
         }}
         
         .toggle-icon {{
-            transition: transform 0.2s;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.1em;
+            color: #667eea;
         }}
         
         .toggle-icon.rotated {{
@@ -1192,56 +1564,75 @@ class ReportGenerator:
         
         .issue-code-snippet {{
             margin: 15px 0;
-            background: #fff3cd;
-            border: 1px solid #ffc107;
-            border-radius: 6px;
+            background: linear-gradient(135deg, #2d241a 0%, #1a150f 100%);
+            border: 2px solid #f6ad55;
+            border-radius: 10px;
             overflow: hidden;
+            box-shadow: 0 4px 12px rgba(246, 173, 85, 0.3);
         }}
         
         .code-snippet-label {{
-            background: #ffc107;
-            color: #212529;
-            padding: 8px 15px;
-            font-weight: bold;
-            font-size: 0.9em;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            color: white;
+            padding: 8px 16px;
+            font-weight: 600;
+            font-size: 0.85em;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
         }}
         
         .code-snippet-content {{
             padding: 15px;
             overflow-x: auto;
-            background: #fffbf0;
+            background: #1a150f;
         }}
         
         .code-snippet-content pre {{
             margin: 0;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
+            font-family: 'Courier New', 'Monaco', 'Consolas', monospace;
+            font-size: 0.85em;
             line-height: 1.5;
-            color: #212529;
+            color: #e2e8f0;
         }}
         
         .code-snippet-content .highlight-line {{
-            background-color: #ffe69c;
-            padding: 2px 4px;
+            background: linear-gradient(135deg, #f6ad55 0%, #ed8936 100%);
+            padding: 3px 6px;
             border-radius: 3px;
-            font-weight: bold;
+            font-weight: 600;
+            color: #1a202c;
+            box-shadow: 0 2px 4px rgba(246, 173, 85, 0.5);
         }}
         
         .recommendations {{
-            padding: 30px;
-            background: #f8f9fa;
+            padding: 30px 25px;
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            width: 100%;
+            margin: 25px 0;
         }}
         
         .recommendation-item {{
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            border-left: 4px solid #17a2b8;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            background: #1a202c;
+            padding: 18px;
+            margin: 0 0 12px 0;
+            border-radius: 10px;
+            border-left: 4px solid #38b2ac;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            color: #cbd5e0;
+            font-size: 0.95em;
+            width: 100%;
+        }}
+        
+        .recommendation-item:hover {{
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(56, 178, 172, 0.3);
         }}
         
         @media (max-width: 768px) {{
+            body {{
+                padding: 15px 10px;
+            }}
+            
             .sidebar {{
                 width: 100%;
                 height: auto;
@@ -1250,11 +1641,49 @@ class ReportGenerator:
             
             .content-area {{
                 margin-left: 0;
+                width: 100%;
                 max-width: 100%;
+                padding: 15px;
             }}
             
             .report-container {{
                 flex-direction: column;
+            }}
+            
+            .file-content {{
+                border-radius: 12px;
+            }}
+            
+            .file-header {{
+                padding: 18px 20px;
+                flex-direction: column;
+                gap: 12px;
+                align-items: flex-start;
+            }}
+            
+            .file-header h2 {{
+                font-size: 1.3em;
+            }}
+            
+            .summary-header {{
+                padding: 20px;
+            }}
+            
+            .summary-header h1 {{
+                font-size: 1.5em;
+            }}
+            
+            .summary-stats {{
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }}
+            
+            .summary-stat {{
+                padding: 10px;
+            }}
+            
+            .summary-stat-value {{
+                font-size: 1.5em;
             }}
         }}
     </style>

@@ -1,0 +1,157 @@
+{
+  "python": {
+    "style_guide": "PEP 8",
+    "comments_documentation": [
+      "Missing docstrings/documentation",
+      "File/module header comments"
+    ],
+    "indentation_formatting": [
+      "Consistent indentation (4 spaces recommended)",
+      "Proper spacing and line breaks",
+      "PEP 8 style guide compliance"
+    ],
+    "naming_conventions": [
+      "Variable names: snake_case",
+      "Function/method names: snake_case",
+      "Class names: PascalCase",
+      "Constants: UPPER_CASE with underscores"
+    ],
+    "structure": [
+      "Function/class length and complexity",
+      "Code organization",
+      "Error handling",
+      "Performance considerations"
+    ],
+    "security": [
+      "Hardcoded credentials",
+      "SQL injection risks",
+      "Input validation",
+      "Other security issues"
+    ]
+  },
+  "javascript": {
+    "style_guide": "ESLint/Prettier",
+    "comments_documentation": [
+      "Missing JSDoc comments",
+      "File/module header comments"
+    ],
+    "indentation_formatting": [
+      "Consistent indentation (2 spaces recommended)",
+      "Proper spacing and line breaks",
+      "ESLint/Prettier style guide compliance"
+    ],
+    "naming_conventions": [
+      "Variable names: camelCase",
+      "Function/method names: camelCase",
+      "Class names: PascalCase",
+      "Constants: UPPER_CASE with underscores"
+    ],
+    "structure": [
+      "Function/class length and complexity",
+      "Code organization",
+      "Error handling",
+      "Performance considerations"
+    ],
+    "security": [
+      "Hardcoded credentials",
+      "SQL injection risks",
+      "Input validation",
+      "XSS vulnerabilities",
+      "Other security issues"
+    ]
+  },
+  "typescript": {
+    "style_guide": "ESLint/Prettier",
+    "comments_documentation": [
+      "Missing JSDoc comments",
+      "File/module header comments",
+      "Type annotations"
+    ],
+    "indentation_formatting": [
+      "Consistent indentation (2 spaces recommended)",
+      "Proper spacing and line breaks",
+      "ESLint/Prettier style guide compliance"
+    ],
+    "naming_conventions": [
+      "Variable names: camelCase",
+      "Function/method names: camelCase",
+      "Class names: PascalCase",
+      "Interfaces: PascalCase",
+      "Constants: UPPER_CASE with underscores"
+    ],
+    "structure": [
+      "Function/class length and complexity",
+      "Code organization",
+      "Error handling",
+      "Type safety",
+      "Performance considerations"
+    ],
+    "security": [
+      "Hardcoded credentials",
+      "SQL injection risks",
+      "Input validation",
+      "XSS vulnerabilities",
+      "Other security issues"
+    ]
+  },
+  "java": {
+    "style_guide": "Google Java Style Guide",
+    "comments_documentation": [
+      "Missing JavaDoc comments",
+      "Class/package header comments"
+    ],
+    "indentation_formatting": [
+      "Consistent indentation (4 spaces recommended)",
+      "Proper spacing and line breaks",
+      "Google Java Style Guide compliance"
+    ],
+    "naming_conventions": [
+      "Variable names: camelCase",
+      "Method names: camelCase",
+      "Class names: PascalCase",
+      "Constants: UPPER_CASE with underscores"
+    ],
+    "structure": [
+      "Method/class length and complexity",
+      "Code organization",
+      "Error handling",
+      "Performance considerations"
+    ],
+    "security": [
+      "Hardcoded credentials",
+      "SQL injection risks",
+      "Input validation",
+      "Other security issues"
+    ]
+  },
+  "default": {
+    "comments_documentation": [
+      "Missing documentation",
+      "File/module header comments"
+    ],
+    "indentation_formatting": [
+      "Consistent indentation",
+      "Proper spacing and line breaks",
+      "Style guide compliance"
+    ],
+    "naming_conventions": [
+      "Variable names",
+      "Function/method names",
+      "Class names",
+      "Constants"
+    ],
+    "structure": [
+      "Function/class length and complexity",
+      "Code organization",
+      "Error handling",
+      "Performance considerations"
+    ],
+    "security": [
+      "Hardcoded credentials",
+      "SQL injection risks",
+      "Input validation",
+      "Other security issues"
+    ]
+  }
+}
+

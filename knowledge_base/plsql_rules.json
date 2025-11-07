@@ -1,0 +1,175 @@
+{
+  "ifs_standards": {
+    "file_header": {
+      "ifs_developer_studio_template": "Every PL/SQL file SHOULD contain the IFS Developer Studio template header followed by header comments. The complete header structure should appear at the beginning of the file in the following format:\n<separator line of dashes only>\n--\n--  Logical unit: <LogicalUnit>\n--  Component:    <Component>\n--\n--  IFS Developer Studio Template Version <Version>\n--\n--  Date    Sign    History\n--  ------  ------  ---------------------------------------------------------\n--  <DATE>  <SIGN>  M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID>: <Comment>\n<empty line>\nlayer Cust;\n<empty line>\n<first section header, e.g., '-------------------- PUBLIC DECLARATIONS ------------------------------------'>",
+      "structure": "The file header structure MUST follow this order: 1) Opening separator line (a line of dashes only), 2) Empty comment line (--), 3) Logical unit line, 4) Component line, 5) Empty line, 6) IFS Developer Studio Template Version line, 7) Empty line, 8) Header comments section with 'Date    Sign    History' header, separator line (------  ------  ---------------------------------------------------------), and actual header comments, 9) Empty line, 10) 'layer Cust;' declaration, 11) Empty line, 12) First section header (decorative comment line like '-------------------- PUBLIC DECLARATIONS ------------------------------------'). IMPORTANT: Decorative comment lines (like '-------------------- PUBLIC DECLARATIONS ------------------------------------') are section headers.",
+      "closing_separator": "DO NOT check for or require a closing separator line after header comments. The header comments section ends with the last header comment line, followed by an empty line, then 'layer Cust;' declaration, then another empty line, then the first section header. A closing separator line is NOT required and should NOT be flagged as missing.",
+      "placement": "The IFS Developer Studio template header MUST appear at the very beginning of the file, followed by header comments in the format shown above.",
+      "severity": "This is NOT a high critical issue but should be present. Flag as Medium or Low severity if missing.",
+      "empty_file_body": "If a PL/SQL file body is empty, you do NOT need to enter dummy functions and variables to improve code. Empty file bodies are acceptable and should not be flagged for missing code."
+    },
+    "comments": {
+      "header_structure": "The header comments section structure is:\n  <DATE>  <SIGN>  M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID>: <Comment>",
+      "date_format": "The <DATE> tag must be in the format [YYMMDD] (e.g., 250303 for March 3, 2025)",
+      "body_wrapping": "All changes (new, removed, updated) MUST be wrapped with (START) and (FINISH) comments. This applies to ALL methods and procedures, including Core layer methods (with @Overriden/@Overtake). Header comments are exempt from this requirement. Multiple methods/procedures can be wrapped together in a single START and FINISH comment pair.",
+      "body_format": {
+        "start_comment": "--(+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (START) OR --(+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (START)",
+        "finish_comment": "--(+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (FINISH) OR --(+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (FINISH)",
+        "note": "For body comments (START/FINISH), COMPANY is NOT mandatory. The format can be either M-<COMPANY>-<CRIM_ID> or M-<CRIM_ID>."
+      },
+      "icons": {
+        "new": "(+) - For newly added code",
+        "removed": "(-) - For removed code",
+        "updated": "(-/+) - For updated code"
+      },
+      "matching_rules": {
+        "header_not_required": "Functions/procedures do NOT require header comments describing their purpose.",
+        "primary_check": "Verify that date, sign, CRIM_ID, and Jira_Ticket_ID match between header and body comments. DO NOT check for Company/COMPANY match - Company is optional and should be ignored when comparing header and body comments.",
+        "acceptable_match": "If at least one header comment has the same date, sign, CRIM_ID, and Jira_Ticket_ID as at least one body comment, that is acceptable. Vice versa: If at least one body comment has the same date, sign, CRIM_ID, and Jira_Ticket_ID as at least one header comment, that is acceptable. Company/COMPANY should NOT be checked or compared - ignore Company when matching.",
+        "focus": "Focus on matching these four parameters (date, sign, CRIM_ID, Jira_Ticket_ID) rather than requiring header comments for every function. DO NOT check Company/COMPANY - it is optional and should be ignored in matching.",
+        "start_finish_pairing": "Every START comment MUST have a corresponding FINISH comment with the same parameters (date, sign, CRIM_ID, Jira_Ticket_ID). Note: COMPANY is NOT mandatory for body comments and should NOT be checked when matching. Matching should focus on date, sign, CRIM_ID, and Jira_Ticket_ID only - ignore Company completely.",
+        "additional_comments": "If code is wrapped with START and FINISH comments, it is NOT mandatory to add additional comments inside the function/procedure."
+      },
+      "severity_guidelines": {
+        "high": "Commenting logic issues (missing START/FINISH pairs, wrong parameters, missing required comments, incorrect format structure)",
+        "low": "Space differences or minor formatting variations in comments (extra spaces, spacing inconsistencies, etc.). These are formatting issues, not logic errors.",
+        "medium": "Other comment-related issues that don't fall into HIGH or LOW categories"
+      }
+    },
+    "adding_new_codes": {
+      "critical_check": "First, check if the method (procedure/function) has '@Overriden' or '@Overtake' annotation/comment before the method declaration. If these exist, it's a Core layer method.",
+      "core_layer_methods": {
+        "exempt": "DO NOT check Core layer methods for C_ naming convention. They can have any name (e.g., New__, New, Get_Details, etc.).",
+        "exempt_reason": "Core layer methods are exempt from C_ naming requirements only. They are NOT exempt from body comment (START/FINISH) wrapping requirements.",
+        "variable_check": "Only check variable naming conventions inside Core layer methods if they are custom variables (not Core variables).",
+        "body_comments_required": "Core layer methods MUST still be wrapped with START and FINISH comments. They are NOT exempt from body comment requirements. Multiple Core layer methods can be wrapped together in a single START and FINISH comment pair."
+      },
+      "custom_methods": {
+        "method_naming": "Method name MUST start with C_. (e.g., C_Get_Customer_Details, C_Create_Quo_Contr_Prod_Templ_).",
+        "capital_after_underscore": "Each letter after an underscore _ in the method name MUST be capital.",
+        "variable_naming": "All variables inside this NEW (non-Core) method MUST start with c_ AND end with _ (e.g., c_customer_).",
+        "variable_case": "Variables MUST be all lowercase."
+      },
+      "code_wrapping": "All newly added code (except header comments) MUST be wrapped with START and FINISH comments using format: --(+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (FINISH) OR --(+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (FINISH). This applies to ALL methods including Core layer methods. Note: COMPANY is NOT mandatory for body comments. Multiple methods/procedures can be wrapped together in a single START and FINISH comment pair."
+    },
+    "removing_existing_codes": {
+      "no_deletion": "Old code MUST NOT be deleted.",
+      "comment_out": "The old code MUST be commented out (each line prefixed with --).",
+      "wrapping": "The entire commented-out block MUST be wrapped with START and FINISH comments using format: --(-)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(-)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (FINISH) OR --(-)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(-)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (FINISH). Note: COMPANY is NOT mandatory for body comments."
+    },
+    "updating_existing_codes": {
+      "no_deletion": "The old code MUST NOT be deleted. It MUST be commented out.",
+      "old_code_wrapping": "The commented-out old code block MUST be wrapped with START and FINISH comments using format: --(-/+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(-/+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (FINISH) OR --(-/+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(-/+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (FINISH).",
+      "new_code_placement": "The new, updated code should be added directly below the commented-out block.",
+      "new_code_wrapping": "The new, updated code block MUST also be wrapped with START and FINISH comments using format: --(+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(+)   <DATE> <SIGN> M-<COMPANY>-<CRIM_ID>:<Jira_Ticket_ID> (FINISH) OR --(+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (START) and --(+)   <DATE> <SIGN> M-<CRIM_ID>:<Jira_Ticket_ID> (FINISH). Note: COMPANY is NOT mandatory for body comments."
+    },
+    "plsql_body_sections": {
+      "description": "Every PL/SQL body file MAY contain sections marked with decorative comment lines that serve as section headers.",
+      "required_sections": [
+        "PUBLIC DECLARATIONS",
+        "PRIVATE DECLARATIONS",
+        "LU SPECIFIC IMPLEMENTATION METHODS",
+        "LU SPECIFIC PRIVATE METHODS",
+        "LU SPECIFIC PROTECTED METHODS",
+        "LU SPECIFIC PUBLIC METHODS",
+        "LU CUST NEW METHODS"
+      ],
+      "section_format": "Each section header MUST be formatted as a decorative comment line with dashes, for example: '-------------------- PUBLIC DECLARATIONS ------------------------------------' or '-------------------- PRIVATE DECLARATIONS -----------------------------------'. The exact number of dashes may vary, but the section name must be clearly visible and match one of the 7 required sections.",
+      "section_order": "DO NOT check for or enforce the order of sections. Sections can appear in any order. Do NOT flag incorrect section order as an issue.",
+      "placement": "These sections MUST appear after the file header (including header comments) and after the 'layer' declaration line (e.g., 'layer Cust;').",
+      "empty_sections": "Sections may be empty (contain no code), but the section header MUST still be present. Empty sections are acceptable and should not be flagged as issues.",
+      "severity": "DO NOT flag missing sections or incorrect section order. Only flag missing section headers if a section is present but lacks a proper header format.",
+      "section_naming_conventions": {
+        "description": "Functions and procedures within each section MUST follow specific naming conventions based on the number of underscores at the end of their names. This naming convention indicates which section the function/procedure belongs to.",
+        "implementation_section": "Functions/procedures in 'LU SPECIFIC IMPLEMENTATION METHODS' section MUST end with exactly 3 underscores (e.g., Get_Order___, C_Process_Data___).",
+        "private_section": "Functions/procedures in 'LU SPECIFIC PRIVATE METHODS' section MUST end with exactly 2 underscores (e.g., Get_Order__, C_Process_Data__).",
+        "protected_section": "Functions/procedures in 'LU SPECIFIC PROTECTED METHODS' section MUST end with exactly 1 underscore (e.g., Get_Order_, C_Process_Data_).",
+        "public_section": "Functions/procedures in 'LU SPECIFIC PUBLIC METHODS' section MUST NOT contain any trailing underscores (e.g., Get_Order, C_Process_Data).",
+        "validation_rule": "If a function/procedure has the wrong number of underscores for its section, it should be flagged as a Medium severity error. For example, if a function in the protected section has 3 underscores (Get_Order___) instead of 1 underscore (Get_Order_), it is in the wrong section and should be flagged. The function/procedure should be moved to the correct section based on its underscore count: 3 underscores → LU SPECIFIC IMPLEMENTATION METHODS, 2 underscores → LU SPECIFIC PRIVATE METHODS, 1 underscore → LU SPECIFIC PROTECTED METHODS, 0 underscores → LU SPECIFIC PUBLIC METHODS.",
+        "severity": "Wrong number of underscores for the section should be flagged as Medium severity.",
+        "correction_rule": "When generating improved_code, if a function/procedure has incorrect underscores for its current section, MOVE it to the correct section based on its underscore count. Do NOT change the function/procedure name - only move it to the appropriate section. If the correct section does not exist, create it with the proper section header format."
+      }
+    }
+  },
+  "general_practices": {
+    "comments_documentation": "Functions/procedures do NOT require header comments describing their purpose. This is optional.",
+    "indentation_formatting": [
+      "Consistent indentation (typically 2-4 spaces)",
+      "Proper spacing around keywords (BEGIN, END, IF, THEN, etc.)",
+      "Alignment of code blocks and nested structures",
+      "Oracle PL/SQL style guide compliance"
+    ],
+    "naming_conventions": {
+      "variables": "Use descriptive names, avoid reserved words",
+      "constants": "Use UPPER_CASE with underscores (e.g., MAX_RETRY_COUNT)",
+      "procedures_functions": "Use descriptive verb-noun patterns (e.g., calculate_total, get_customer_info)",
+      "packages": "Use singular, descriptive names",
+      "cursors": "Use descriptive names with _CURSOR suffix",
+      "parameters": "Use meaningful prefixes (p_ for parameters, v_ for variables, c_ for constants)"
+    },
+    "code_structure": [
+      "Proper use of packages vs standalone procedures/functions",
+      "Package organization (specification vs body separation)",
+      "Procedure/function length and complexity (avoid overly long procedures)",
+      "Proper use of %TYPE and %ROWTYPE for variable declarations",
+      "Proper cursor management (explicit vs implicit cursors)",
+      "Proper use of collections (VARRAY, NESTED TABLE, ASSOCIATIVE ARRAY)",
+      "Bulk operations (BULK COLLECT, FORALL) for performance",
+      "Proper use of DETERMINISTIC, PARALLEL_ENABLE for functions",
+      "Code reusability and modularity"
+    ],
+    "transaction_control": [
+      "Proper use of COMMIT and ROLLBACK",
+      "Avoid COMMIT in stored procedures (let caller control transactions)",
+      "Proper transaction boundary management",
+      "Avoid autonomous transactions unless necessary"
+    ],
+    "performance": [
+      "Use of bind variables (avoid hardcoded values in SQL)",
+      "Proper indexing considerations",
+      "Avoid row-by-row processing when bulk operations are possible",
+      "Proper use of hints only when necessary",
+      "Cursor reuse and proper cursor closing",
+      "Avoid unnecessary loops and iterations"
+    ],
+    "security": [
+      "SQL injection risks (use of concatenated strings in dynamic SQL)",
+      "Proper use of bind variables in dynamic SQL (EXECUTE IMMEDIATE with USING clause)",
+      "Input validation and sanitization",
+      "Privilege management (avoid excessive privileges)",
+      "Hardcoded credentials or sensitive data",
+      "Proper use of AUTHID DEFINER vs AUTHID CURRENT_USER"
+    ],
+    "database_practices": [
+      "Proper use of RETURNING clauses",
+      "Proper use of MERGE statements",
+      "Proper handling of NULL values",
+      "Date/time handling best practices",
+      "Proper use of sequences and identity columns",
+      "Proper use of TRIGGERs if applicable"
+    ]
+  },
+  "critical_rules": [
+    "NEVER flag Core layer methods (with @Overriden or @Overtake) for C_ naming convention violations. Methods like \"New__\", \"New\", \"Get_Details\" are valid if they have @Overriden/@Overtake annotations.",
+    "ONLY check C_ naming convention for custom methods that are NEWLY ADDED and do NOT have @Overriden/@Overtake annotations.",
+    "When generating improved_code: DO NOT change method names that have @Overriden or @Overtake annotations. Keep their original names (e.g., if original is \"New__\", keep it as \"New__\" - do NOT change to \"C_New__\").",
+    "ONLY rename methods that are custom methods (newly added, no @Overriden/@Overtake) and currently don't follow C_ naming convention.",
+    "Preserve all Core layer method names exactly as they appear in the original code."
+  ],
+  "issue_types": [
+    "IFS Comment",
+    "IFS Naming",
+    "IFS Structure",
+    "Comment",
+    "Indentation",
+    "Naming",
+    "Structure",
+    "Exception",
+    "Transaction",
+    "Performance",
+    "Security",
+    "Database"
+  ],
+  "priority_order": "IFS Standards > Comments > Formatting > Naming > Structure > Transaction > Performance > Security > Database"
+}
+
